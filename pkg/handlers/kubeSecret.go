@@ -83,6 +83,7 @@ func updateKubeSecret(kubeSecret models.KubeSecret, ch chan models.Result) {
 		}
 		kSecret, err = clientSet.CoreV1().Secrets(namespace).Create(context.TODO(), kSecret, metav1.CreateOptions{})
 		if err != nil {
+			log.Printf("failed creating kubesecret, %v", err)
 			ch <- models.Result{Err: fmt.Errorf("unable to create secret %v, quitting, err : %v", kSecret.Name, err), Success: false}
 			return
 		}
