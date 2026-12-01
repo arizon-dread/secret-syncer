@@ -1,4 +1,4 @@
-FROM docker.io/golang:1.26-alpine AS build
+FROM docker.io/golang:1.27-alpine AS build
 
 WORKDIR /usr/local/go/src/github.com/arizon-dread/secret-syncer
 LABEL MAINTAINER=github.com/arizon-dread
