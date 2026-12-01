@@ -68,7 +68,7 @@ func updateKubeSecret(kubeSecret models.KubeSecret, ch chan models.Result) {
 	}
 	ns, err := os.ReadFile("/var/run/secrets/kubernetes.io/serviceaccount/namespace")
 	namespace := string(ns)
-	if err !=  nil {
+	if err != nil {
 		ch <- models.Result{Err: fmt.Errorf("failed to get the current namespace, %v", err), Success: false}
 		return
 	}
