@@ -21,9 +21,10 @@ func main() {
 	success := 0
 	fail := 0
 	for _, res := range results {
-		if res.Success == true {
+		if res.Success {
 			success++
 		} else {
+			log.Printf("Failed to sync secret: %v", res.Err.Error())
 			fail++
 		}
 	}

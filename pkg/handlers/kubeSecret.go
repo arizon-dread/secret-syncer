@@ -83,7 +83,6 @@ func updateKubeSecret(kubeSecret models.KubeSecret, ch chan models.Result) {
 		}
 		kSecret, err = clientSet.CoreV1().Secrets(namespace).Create(context.TODO(), kSecret, metav1.CreateOptions{})
 		if err != nil {
-			log.Printf("failed creating kubesecret, %v", err)
 			ch <- models.Result{Err: fmt.Errorf("unable to create secret %v, quitting, err : %v", kSecret.Name, err), Success: false}
 			return
 		}
@@ -211,14 +210,14 @@ func getToken(ssSecret models.SecretServerEntry) (string, error) {
 	}
 	m := make(map[string]any)
 	err = json.Unmarshal(body, &m)
-	if err != nil || &m == nil {
+	if err != nil || m == nil {
 		log.Printf("error unmarshalling token response into generic go struct, %v", err)
 		if err == nil {
 			err = fmt.Errorf("generic struct is nil after unmarshal")
 		}
 		return "", err
 	}
-	if &m != nil && m["error"] != nil {
+	if m != nil && m["error"] != nil {
 		err = fmt.Errorf("%v", m["error"])
 		log.Printf("%v", err)
 		return "", err
