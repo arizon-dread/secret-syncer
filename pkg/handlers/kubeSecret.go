@@ -54,7 +54,7 @@ func SyncMonitoredSecrets() []models.Result {
 }
 
 // updateKubeSecret makes sure the kubernetes secret exists, otherwise creates it, then calls SecretServer for each SecretServerEntry in the config.
-// Errors are written to the cannel if unable to call the the KubeAPI.
+// Errors are written to the channel if unable to call the the KubeAPI.
 func updateKubeSecret(kubeSecret models.KubeSecret, ch chan models.Result) {
 	clusterConf, err := rest.InClusterConfig()
 	if err != nil {
