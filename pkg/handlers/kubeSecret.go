@@ -67,11 +67,11 @@ func updateKubeSecret(kubeSecret models.KubeSecret, ch chan models.Result) {
 		return
 	}
 	ns, err := os.ReadFile("/var/run/secrets/kubernetes.io/serviceaccount/namespace")
-	namespace := string(ns)
 	if err != nil {
 		ch <- models.Result{Err: fmt.Errorf("failed to get the current namespace, %v", err), Success: false}
 		return
 	}
+	namespace := string(ns)
 	kSecret, err := clientSet.CoreV1().Secrets(namespace).Get(context.TODO(), kubeSecret.KubernetesSecretName, metav1.GetOptions{})
 	if err != nil {
 		log.Printf("unable to get secret %v, will create it", kubeSecret.KubernetesSecretName)
